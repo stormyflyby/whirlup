@@ -1,4 +1,6 @@
 package constants
 
 const DataDirectory = "whirlup"
-const DataFile = "data.json"
+const PathFile = "path.txt"
+const TimeFile = "time.txt"
+const TestConfigDirectory = "config"

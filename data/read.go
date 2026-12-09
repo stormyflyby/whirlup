@@ -6,6 +6,7 @@ import (
 )
 
 func Read(dataPath string) string {
+	fmt.Println(dataPath)
 	data, err := os.ReadFile(dataPath)
 	if err != nil {
 		fmt.Println(err.Error())
