@@ -14,8 +14,16 @@ import (
 )
 
 func main() {
+	baseCommand := "go run main/main.go"
+	args := os.Args[1:]
+	if len(args) == 0 {
+		errMsg := fmt.Sprintf("usage: %s <projectName>", baseCommand)
+		log.Fatalln(errMsg)
+	}
+	projectName := args[0]
+
 	dirPath := data.Init()
-	entryPath, err := data.CreateEntry(dirPath, "hello")
+	entryPath, err := data.CreateEntry(dirPath, projectName)
 	if err != nil {
 		fmt.Println(err.Error())
 	}
