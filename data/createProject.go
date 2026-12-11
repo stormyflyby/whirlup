@@ -9,13 +9,13 @@ import (
 	"github.io/stormyflyby/whirlup/constants"
 )
 
-func CreateEntry(dirPath, entryName string) (entryPath string, err error) {
+func CreateProject(dirPath, entryName string) (entryPath string, err error) {
 	entryPath = filepath.Join(dirPath, entryName)
 	pathContent := "path_string\n"
 	timeContent := "0h0m0s\n"
 
 	if EntryExists(entryPath) {
-		entryExistsErrMsg := fmt.Sprintf("entry %s already exists", entryName)
+		entryExistsErrMsg := fmt.Sprintf("project %s already exists", entryName)
 		return "", errors.New(entryExistsErrMsg)
 	}
 

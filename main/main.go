@@ -28,14 +28,14 @@ func main() {
 	var entryPath string
 	var err error
 	if command == "create" {
-		entryPath, err = data.CreateEntry(dirPath, projectName)
+		entryPath, err = data.CreateProject(dirPath, projectName)
 		if err != nil {
-			fmt.Println(err.Error())
+			log.Fatalln(err.Error())
 		}
 	} else {
-		entryPath, err = data.GetEntry(dirPath, projectName)
+		entryPath, err = data.GetProject(dirPath, projectName)
 		if err != nil {
-			fmt.Println(err.Error())
+			log.Fatalln(err.Error())
 		}
 	}
 
