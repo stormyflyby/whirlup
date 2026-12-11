@@ -14,10 +14,9 @@ func CreateEntry(dirPath, entryName string) (entryPath string, err error) {
 	pathContent := "path_string\n"
 	timeContent := "0h0m0s\n"
 
-	// check if path already exists
-	_, err = os.Stat(entryPath)
-	if !errors.Is(err, os.ErrNotExist) {
-		return entryPath, nil
+	if EntryExists(entryPath) {
+		entryExistsErrMsg := fmt.Sprintf("entry %s already exists", entryName)
+		return "", errors.New(entryExistsErrMsg)
 	}
 
 	mkEntryErr := os.MkdirAll(entryPath, 0755)

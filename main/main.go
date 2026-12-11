@@ -16,17 +16,29 @@ import (
 func main() {
 	baseCommand := "go run main/main.go"
 	args := os.Args[1:]
-	if len(args) == 0 {
-		errMsg := fmt.Sprintf("usage: %s <projectName>", baseCommand)
+	if len(args) < 2 {
+		errMsg := fmt.Sprintf("usage:\n%s create <projectName>\n%s start <projectName>", baseCommand, baseCommand)
 		log.Fatalln(errMsg)
 	}
-	projectName := args[0]
+	command := args[0]
+	projectName := args[1]
 
 	dirPath := data.Init()
-	entryPath, err := data.CreateEntry(dirPath, projectName)
-	if err != nil {
-		fmt.Println(err.Error())
+
+	var entryPath string
+	var err error
+	if command == "create" {
+		entryPath, err = data.CreateEntry(dirPath, projectName)
+		if err != nil {
+			fmt.Println(err.Error())
+		}
+	} else {
+		entryPath, err = data.GetEntry(dirPath, projectName)
+		if err != nil {
+			fmt.Println(err.Error())
+		}
 	}
+
 	fmt.Println(data.Read(filepath.Join(entryPath, constants.TimeFile)))
 
 	timeTicker := time.NewTicker(time.Second)
