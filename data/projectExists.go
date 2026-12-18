@@ -5,7 +5,7 @@ import (
 	"os"
 )
 
-func EntryExists(entryPath string) bool {
+func ProjectExists(entryPath string) bool {
 	_, err := os.Stat(entryPath)
 	return !errors.Is(err, os.ErrNotExist)
 }

@@ -8,7 +8,7 @@ import (
 
 func GetProject(dirPath, entryName string) (entryPath string, err error) {
 	entryPath = filepath.Join(dirPath, entryName)
-	if EntryExists(entryPath) {
+	if ProjectExists(entryPath) {
 		return entryPath, nil
 	}
 	errMsg := fmt.Sprintf("project %s does not exist", entryName)

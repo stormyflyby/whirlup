@@ -14,7 +14,7 @@ func CreateProject(dirPath, entryName string) (entryPath string, err error) {
 	pathContent := "path_string\n"
 	timeContent := "0h0m0s\n"
 
-	if EntryExists(entryPath) {
+	if ProjectExists(entryPath) {
 		entryExistsErrMsg := fmt.Sprintf("project %s already exists", entryName)
 		return "", errors.New(entryExistsErrMsg)
 	}
