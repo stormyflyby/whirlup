@@ -11,7 +11,12 @@ import (
 
 func CreateProject(dirPath, entryName string) (entryPath string, err error) {
 	entryPath = filepath.Join(dirPath, entryName)
-	pathContent := "path_string\n"
+
+	pathContent, wdErr := os.Getwd()
+	if wdErr != nil {
+		return "", wdErr
+	}
+
 	timeContent := "0h0m0s\n"
 
 	if ProjectExists(entryPath) {

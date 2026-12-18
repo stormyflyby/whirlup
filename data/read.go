@@ -2,6 +2,7 @@ package data
 
 import (
 	"fmt"
+	"log"
 	"os"
 )
 
@@ -9,7 +10,7 @@ func Read(dataPath string) string {
 	fmt.Println(dataPath)
 	data, err := os.ReadFile(dataPath)
 	if err != nil {
-		fmt.Println(err.Error())
+		log.Fatalln(err.Error())
 	}
 	return string(data)
 }

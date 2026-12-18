@@ -9,10 +9,10 @@ import (
 )
 
 func Init() (dirPath string) {
-	configDir := constants.TestConfigDirectory
-	// if dirErr != nil {
-	// 	log.Fatalln(dirErr)
-	// }
+	configDir, dirErr := os.UserHomeDir()
+	if dirErr != nil {
+		log.Fatalln(dirErr)
+	}
 	dirPath = filepath.Join(configDir, constants.DataDirectory)
 	mkDirErr := os.MkdirAll(dirPath, 0755)
 	if mkDirErr != nil {

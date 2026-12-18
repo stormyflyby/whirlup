@@ -14,6 +14,12 @@ import (
 )
 
 func main() {
+	cwd, wdErr := os.Getwd()
+	if wdErr != nil {
+		log.Fatalln(wdErr.Error())
+	}
+	log.Println(cwd)
+
 	baseCommand := "go run main/main.go"
 	args := os.Args[1:]
 	if len(args) < 2 {
@@ -39,16 +45,21 @@ func main() {
 		}
 	}
 
-	fmt.Println(data.Read(filepath.Join(entryPath, constants.TimeFile)))
-
-	timeTicker := time.NewTicker(time.Second)
-	timeFilePath := filepath.Join(entryPath, "time.txt")
-	timeData, err := os.ReadFile(timeFilePath)
-	if err != nil {
-		log.Fatalln(err)
+	// open editor
+	pathFilePath := filepath.Join(entryPath, constants.PathFile)
+	projectPath := data.Read(pathFilePath)
+	cmd := exec.Command(constants.EditorCommand, projectPath)
+	if cmdErr := cmd.Run(); cmdErr != nil {
+		log.Fatalln(cmdErr.Error())
 	}
 
-	timeString := string(timeData)
+	timeFilePath := filepath.Join(entryPath, constants.TimeFile)
+	timeString := data.Read(timeFilePath)
+
+	fmt.Println(timeString)
+
+	timeTicker := time.NewTicker(time.Second)
+
 	var timeErr error
 	go func() {
 		for _ = range timeTicker.C {
